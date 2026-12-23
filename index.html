@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Tra cứu MSB, LSB và Program Change cho Roland JUNO-DS khi điều khiển từ AX-Edge.">
+<title>JUNO-DS MIDI Lookup</title>
+<style>
+:root{color-scheme:dark;--bg:#10141b;--panel:#191f29;--line:#303b49;--text:#f1f5f9;--muted:#a5b4c5;--accent:#85edb9;--accent2:#142f28;--error:#ffaaa4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#1b2e2c 0,transparent 46%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}main{max-width:960px;margin:auto;padding:36px 24px 48px}header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:26px}.brand{font-size:13px;letter-spacing:.12em;font-weight:700;color:var(--accent);text-transform:uppercase}h1{font-size:clamp(28px,5vw,44px);line-height:1.12;letter-spacing:-.045em;margin:12px 0 8px}p{margin:8px 0;color:var(--muted)}h2{font-size:19px;letter-spacing:-.02em;margin:0 0 18px}h3{font-size:15px;margin:0 0 8px}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 36px #0002}label,legend{display:block;font-weight:650;font-size:14px;margin-bottom:9px}fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}.segments{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:5px;border-radius:11px;background:#10151d;border:1px solid var(--line)}.segments label{margin:0;position:relative;cursor:pointer;text-align:center}.segments input{position:absolute;opacity:0;width:1px;height:1px}.segments span{display:block;padding:10px 4px;border-radius:7px;color:var(--muted)}.segments input:checked+span{background:var(--accent2);color:var(--accent);box-shadow:inset 0 0 0 1px #47785f}.segments input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}input[type=text],select{width:100%;font:inherit;background:#10151d;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px 13px;min-height:48px}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}input[aria-invalid=true]{border-color:var(--error)}.fields{display:grid;grid-template-columns:2fr 1fr;gap:12px}.hint{font-size:12px;color:var(--muted);margin:7px 0 0}.error{min-height:20px;color:var(--error);font-size:13px;margin-top:5px}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.result{background:#10151d;border:1px solid var(--line);border-radius:12px;padding:14px 6px;text-align:center}.result small{display:block;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.05em}.result output{font:700 clamp(31px,6vw,44px)/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent);font-variant-numeric:tabular-nums}.result-desc{font-size:12px;color:var(--muted)}.config{width:100%;min-height:144px;resize:vertical;background:#10151d;border:1px solid var(--line);border-radius:10px;color:#d7e8df;padding:13px;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}.copy{display:block;width:100%;background:var(--accent);color:#09271b;border:0;border-radius:10px;font:700 15px/1.4 system-ui;padding:14px;cursor:pointer;margin-top:10px}.copy:hover{background:#a3f8cd}.copy:disabled{opacity:.45;cursor:not-allowed}.status{font-size:13px;color:var(--accent);min-height:21px;margin:7px 0 0}.screen{background:#b6c7c4;color:#132826;border:5px solid #0b1116;border-radius:10px;padding:14px 16px;box-shadow:inset 0 0 18px #172d2935;font:14px/1.4 ui-monospace,monospace}.screen-head{display:flex;justify-content:space-between;border-bottom:1px solid #5a7773;padding-bottom:7px;font-size:12px;font-weight:700}.screen-main{display:flex;gap:8px;margin:12px 0}.screen-main strong{padding:2px 6px;border:1px solid #406c62;border-radius:3px;font-size:18px}.screen-name{font-size:18px;font-weight:700;overflow-wrap:anywhere;min-height:28px}.steps{padding-left:20px;color:var(--muted);font-size:14px}.steps li{padding:5px 0}.steps strong{color:var(--text)}.examples{display:flex;flex-wrap:wrap;gap:7px}.example{font:inherit;font-size:12px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#10151d;color:var(--text);cursor:pointer}.example:hover{border-color:var(--accent);color:var(--accent)}details{margin-top:20px}summary{font-weight:650;font-size:16px;cursor:pointer}table{border-collapse:collapse;width:100%;font-size:13px;margin-top:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px 7px}th{color:var(--muted);font-size:12px}td:last-child{white-space:nowrap}footer{margin-top:24px;color:var(--muted);font-size:12px}a{color:var(--accent);text-underline-offset:3px}code{font-family:ui-monospace,monospace;color:#d5e2ed}.pattern{font-size:12px;margin-top:11px}.divider{height:1px;background:var(--line);margin:20px 0}@media(max-width:680px){main{padding:24px 14px 36px}.layout{grid-template-columns:1fr;gap:14px}.panel{padding:18px}header{margin-bottom:18px;padding-bottom:18px}.results{gap:7px}.result{padding:12px 3px}.result-desc{font-size:11px}}@media(max-width:350px){.fields{grid-template-columns:1fr}main{padding:16px 10px}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">Keyboard MIDI utility</div>
+<h1>JUNO-DS MIDI Lookup</h1>
+<p>Tra MSB, LSB và PC để đổi tiếng JUNO-DS61 từ Roland AX-Edge.</p>
+</header>
+<div class="layout">
+<section class="panel" aria-labelledby="calculator-title">
+<h2 id="calculator-title">Tra mã MIDI</h2>
+<fieldset><legend>Bank trên màn hình JUNO</legend>
+<div class="segments">
+<label><input type="radio" name="bank" value="DS" checked><span>DS</span></label>
+<label><input type="radio" name="bank" value="PRST"><span>PRST</span></label>
+<label><input type="radio" name="bank" value="USER"><span>USER</span></label>
+</div>
+</fieldset>
+<div class="fields">
+<div><label for="patch">Patch Number</label><input id="patch" type="text" inputmode="numeric" maxlength="4" value="0144" autocomplete="off" aria-describedby="range error"><div class="hint" id="range"></div></div>
+<div><label for="channel">MIDI Channel</label><select id="channel"></select><div class="hint">Trùng Rx/Tx Ch của JUNO</div></div>
+</div>
+<div id="error" class="error" role="alert"></div>
+<div class="results" aria-live="polite" aria-atomic="true">
+<div class="result"><small>MSB</small><output id="msb">87</output><div class="result-desc">Bank MSB</div></div>
+<div class="result"><small>LSB</small><output id="lsb">74</output><div class="result-desc">Bank LSB</div></div>
+<div class="result"><small>PC</small><output id="pc">16</output><div class="result-desc">Program Change</div></div>
+</div>
+<label for="config">Cấu hình AX-Edge</label>
+<textarea id="config" class="config" readonly spellcheck="false"></textarea>
+<button type="button" class="copy" id="copy">Sao chép cấu hình MIDI</button>
+<div id="status" class="status" role="status"></div>
+</section>
+<aside class="panel">
+<h2>Đọc màn hình JUNO</h2>
+<div class="screen" aria-label="Màn hình minh họa">
+<div class="screen-head"><span>PATCH</span><span>JUNO-DS</span></div>
+<div class="screen-main"><strong id="screen-bank">DS</strong><strong id="screen-number">0144</strong></div>
+<div class="screen-name" id="screen-name">S-SawStacSyn</div>
+</div>
+<p class="hint">Màn hình minh họa. Lấy Bank và số Patch, không dùng mã phân loại như Sy:S23.</p>
+<div class="divider"></div>
+<h3>Thử nhanh</h3>
+<div class="examples">
+<button type="button" class="example" data-bank="DS" data-patch="144">S-SawStacSyn</button>
+<button type="button" class="example" data-bank="DS" data-patch="145">SuperSaws</button>
+<button type="button" class="example" data-bank="PRST" data-patch="1">88StageGrand</button>
+<button type="button" class="example" data-bank="DS" data-patch="37">Perc OrganJU</button>
+<button type="button" class="example" data-bank="USER" data-patch="505">USER 0505</button>
+</div>
+<div class="divider"></div>
+<h3>Cách sử dụng</h3>
+<ol class="steps">
+<li>JUNO: chọn <strong>Patch Mode</strong>, đọc Bank và số Patch.</li>
+<li>AX-Edge: <strong>MENU → PROGRAM CTRL → MIDI OUT</strong>, chọn Part mong muốn.</li>
+<li>Nhập cấu hình ở bên trái và dùng <strong>SHIFT + MENU/WRITE</strong> để lưu Program.</li>
+<li>Chuyển sang Program khác rồi gọi lại Program đã lưu để kiểm tra đổi tiếng.</li>
+</ol>
+</aside>
+</div>
+<details class="panel">
+<summary>Bảng mã MIDI theo Bank</summary>
+<div style="overflow-x:auto">
+<table><thead><tr><th>Bank</th><th>Patch Number</th><th>MSB</th><th>LSB</th><th>PC</th></tr></thead><tbody id="bank-table"></tbody></table>
+</div>
+</details>
+<footer>
+<p>Áp dụng cho Patch Mode, bank DS, PRST và USER. Không áp dụng cho GM, Expansion, Drum Kit hoặc Performance. PC trên AX-Edge là 1–128; dữ liệu MIDI thô là 0–127. Các tên tiếng thử nhanh là ví dụ, không phải danh mục âm sắc đầy đủ.</p>
+<p>Tài liệu: <a href="https://cdn.roland.com/assets/media/pdf/JUNO-DS_MIDI_Imple_e01_W.pdf" target="_blank" rel="noopener">JUNO-DS MIDI Implementation</a> · <a href="https://static.roland.com/assets/media/pdf/JUNO-DS_88_76_61_ParamGuide_eng01_W.pdf" target="_blank" rel="noopener">Patch List</a> · <a href="https://static.roland.com/assets/media/pdf/AX-EDGE_eng02_W.pdf#page=15" target="_blank" rel="noopener">AX-Edge Master Keyboard</a></p>
+<p>Công cụ độc lập, không liên kết với Roland. Không yêu cầu kết nối MIDI, tài khoản hoặc máy chủ.</p>
+</footer>
+</main>
+<script>
+"use strict";
+const banks={DS:{min:1,max:184,base:73},PRST:{min:1,max:1088,base:64},USER:{min:501,max:756,base:0}};
+const names={"DS:144":"S-SawStacSyn","DS:145":"SuperSaws","DS:37":"Perc OrganJU","PRST:1":"88StageGrand"};
+function calculate(bank,raw,channel=1){
+ const b=banks[bank];
+ if(!b||!/^\d+$/.test(String(raw).trim()))return null;
+ const n=Number(raw);
+ if(!Number.isInteger(n)||n<b.min||n>b.max||!Number.isInteger(channel)||channel<1||channel>16)return null;
+ const i=n-b.min;
+ return {n,msb:87,lsb:b.base+Math.floor(i/128),pc:i%128+1,channel};
+}
+const $=id=>document.getElementById(id);
+const patch=$("patch"),channel=$("channel"),copy=$("copy"),config=$("config");
+for(let i=1;i<=16;i++){const o=document.createElement("option");o.value=String(i);o.textContent=String(i);channel.append(o)}
+const currentBank=()=>document.querySelector('input[name="bank"]:checked').value;
+function render(){
+ const bank=currentBank(),b=banks[bank],v=calculate(bank,patch.value,Number(channel.value));
+ $("range").textContent="Phạm vi: "+String(b.min).padStart(4,"0")+"–"+String(b.max).padStart(4,"0");
+ patch.setAttribute("aria-invalid",String(!v));
+ $("error").textContent=v?"":"Nhập số nguyên từ "+b.min+" đến "+b.max+".";
+ $("status").textContent="";
+ for(const k of ["msb","lsb","pc"])$(k).textContent=v?String(v[k]):"—";
+ $("screen-bank").textContent=bank;
+ $("screen-number").textContent=v?String(v.n).padStart(4,"0"):"----";
+ $("screen-name").textContent=v?(names[bank+":"+v.n]||"Patch "+String(v.n).padStart(4,"0")):"Chọn số Patch";
+ config.value=v?["TxMode = MKB","MkbCH = "+v.channel,"MSB = "+v.msb,"LSB = "+v.lsb,"PC = "+v.pc,"MkbVOL = 100"].join("\n"):"";
+ copy.disabled=!v;
+}
+document.querySelectorAll('input[name="bank"]').forEach(el=>el.addEventListener("change",()=>{patch.value=String(banks[el.value].min).padStart(4,"0");render()}));
+patch.addEventListener("input",render);channel.addEventListener("change",render);
+document.querySelectorAll(".example").forEach(el=>el.addEventListener("click",()=>{document.querySelector('input[name="bank"][value="'+el.dataset.bank+'"]').checked=true;patch.value=el.dataset.patch.padStart(4,"0");render()}));
+copy.addEventListener("click",async()=>{
+ if(!config.value)return;
+ try{if(!navigator.clipboard)throw new Error("clipboard unavailable");await navigator.clipboard.writeText(config.value);$("status").textContent="Đã sao chép cấu hình MIDI."}
+ catch{config.focus();config.select();let ok=false;try{ok=document.execCommand("copy")}catch{}$("status").textContent=ok?"Đã sao chép cấu hình MIDI.":"Hãy nhấn Ctrl+C hoặc Cmd+C để sao chép nội dung đã chọn."}
+});
+for(const [name,b] of Object.entries(banks))for(let lo=b.min;lo<=b.max;lo+=128){const hi=Math.min(lo+127,b.max),tr=document.createElement("tr");for(const t of [name,lo+"–"+hi,87,b.base+Math.floor((lo-b.min)/128),"1–"+(hi-lo+1)]){const td=document.createElement("td");td.textContent=t;tr.append(td)}$("bank-table").append(tr)}
+render();
+</script>
+</body>
+</html>
